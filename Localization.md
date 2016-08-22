@@ -75,6 +75,8 @@ This asynchronous method requires three parameters:
 | language  | `string`   | the language to translate into                                  | (required) |
 | callback  | `function` | a callback receiving the translated text as its first parameter | (required) |
 
+To avoid having to specify the current language each time, the helper method `app.translate()` is in place. It omits the `language` parameter and uses the `lang` attribute on the `<html>` DOM element.
+
 ## Simple usage
 To import a translated string, use the following sytax:
 
