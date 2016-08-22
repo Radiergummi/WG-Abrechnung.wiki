@@ -1,6 +1,6 @@
 Flatm8 includes a translation system to support multiple languages. This consists of a default installation language (via `config.json`) and user-specific language (via the database document).
 
-# Usage in templates
+# Usage in templates (serverside)
 
 ## Simple usage
 To import a translated string, use the following sytax:
@@ -63,3 +63,21 @@ The according translation section would look like this:
 This will result in the following text:
 
     Testing placeholder nesting
+
+# Usage in scripts (clientside)
+Flatm8's global `app` object exposes the translator object which has one method of interest: `app.translator.translate()`.  
+It will fetch the translation files once from the server automatically when they are requested for the first time.
+This asynchronous method requires three parameters:  
+
+| Parameter | Type       | Description                                                     | Default    |
+|-----------|------------|-----------------------------------------------------------------|------------|
+| text      | `string`   | the text to translate                                           | `''`       |
+| language  | `string`   | the language to translate into                                  | (required) |
+| callback  | `function` | a callback receiving the translated text as its first parameter | (required) |
+
+## Simple usage
+To import a translated string, use the following sytax:
+
+    app.translator.translate('lorem ipsum [[foo:bar_baz]] amet.', app.config.language, function(translated) {
+      console.log(translated'); // -> lorem ipsum dolor sit amet.
+    }
