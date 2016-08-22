@@ -1,0 +1,65 @@
+Flatm8 includes a translation system to support multiple languages. This consists of a default installation language (via `config.json`) and user-specific language (via the database document).
+
+# Usage in templates
+
+## Simple usage
+To import a translated string, use the following sytax:
+
+     lorem ipsum [[foo:bar_baz]] amet.
+
+The according translation section would look like this:
+
+    "foo": {
+      "bar_baz": "dolor sit"
+    }
+
+This will result in the following text:
+
+    lorem ipsum dolor sit amet.
+
+## String placeholder replacement
+To use variables in the strings, use the following syntax:
+
+    you have [[foo:message_count, 123, invitations]].
+
+The values after commas are available in the order of their appearance:
+
+    "foo": {
+      "message_count": "%1 new %2"
+    }
+
+This will result in the following text:
+
+    you have 123 new invitations.
+
+## String placeholder replacement using template variables
+Translation is performed after the template rendering. Therefore, you can use template variables in the translations.
+To insert template variables into the translations, use the following syntax:
+
+    [[foo:welcome, {firstTemplateVar}, {secondTemplateVar}]]
+
+The according translation section would look like this:
+
+    "foo": {
+      "welcome": "Welcome, user %1 %2!"
+    }
+
+This will result in the following text:
+
+    Welcome, user foo bar!
+
+## Nested translations
+You can also nest translation strings like this:
+
+    [[foo:bar, [[foo:baz]]]]
+
+The according translation section would look like this:
+
+    "foo": {
+      "bar": "Testing %1 nesting",
+      "baz": "placeholder"
+    }
+
+This will result in the following text:
+
+    Testing placeholder nesting
