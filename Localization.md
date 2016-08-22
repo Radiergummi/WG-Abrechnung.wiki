@@ -78,13 +78,14 @@ This asynchronous method requires three parameters:
 ## Simple usage
 To import a translated string, use the following sytax:
 
-    app.translator.translate('lorem ipsum [[foo:bar_baz]] amet.', app.config.language, function(translated) {
+    app.translate('lorem ipsum [[foo:bar_baz]] amet.', function(translated) {
       console.log(translated'); // -> lorem ipsum dolor sit amet.
     });
 
-## Shorthand usage
-To translate to the current language, use the following syntax:
+## Translating to a specific language
+To translate to a specific language, use the following syntax:
 
-    app.translate('lorem ipsum [[foo:bar_baz]] amet.', function(translated) {
-      console.log(translated'); // -> lorem ipsum dolor sit amet.
+    var language = 'de_DE';
+    app.translator.translate('[[foo:knock_knock]]!', language, function(translated) {
+      console.log(translated'); // -> zis is ze germanz!
     });
