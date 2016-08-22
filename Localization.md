@@ -80,4 +80,11 @@ To import a translated string, use the following sytax:
 
     app.translator.translate('lorem ipsum [[foo:bar_baz]] amet.', app.config.language, function(translated) {
       console.log(translated'); // -> lorem ipsum dolor sit amet.
-    }
+    });
+
+## Shorthand usage
+To translate to the current language, use the following syntax:
+
+    app.translate('lorem ipsum [[foo:bar_baz]] amet.', function(translated) {
+      console.log(translated'); // -> lorem ipsum dolor sit amet.
+    });
