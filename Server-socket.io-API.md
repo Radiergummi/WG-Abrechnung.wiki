@@ -1,0 +1,1 @@
+Most dynamic functionality is accessed through socket.io. All available sockets are described below.
