@@ -5,13 +5,15 @@ Flatm8 includes a translation system to support multiple languages. This consist
 ## Simple usage
 To import a translated string, use the following sytax:
 
-     lorem ipsum [[foo:bar_baz]] amet.
+    lorem ipsum [[foo:bar_baz]] amet.
 
 The according translation section would look like this:
 
-    "foo": {
-      "bar_baz": "dolor sit"
-    }
+````json
+"foo": {
+  "bar_baz": "dolor sit"
+}
+````
 
 This will result in the following text:
 
@@ -24,9 +26,11 @@ To use variables in the strings, use the following syntax:
 
 The values after commas are available in the order of their appearance:
 
-    "foo": {
-      "message_count": "%1 new %2"
-    }
+````json
+"foo": {
+  "message_count": "%1 new %2"
+}
+````
 
 This will result in the following text:
 
@@ -40,9 +44,11 @@ To insert template variables into the translations, use the following syntax:
 
 The according translation section would look like this:
 
-    "foo": {
-      "welcome": "Welcome, user %1 %2!"
-    }
+````json
+"foo": {
+  "welcome": "Welcome, user %1 %2!"
+}
+````
 
 This will result in the following text:
 
@@ -55,10 +61,12 @@ You can also nest translation strings like this:
 
 The according translation section would look like this:
 
-    "foo": {
-      "bar": "Testing %1 nesting",
-      "baz": "placeholder"
-    }
+````json
+"foo": {
+  "bar": "Testing %1 nesting",
+  "baz": "placeholder"
+}
+````
 
 This will result in the following text:
 
@@ -80,14 +88,18 @@ To avoid having to specify the current language each time, the helper method `ap
 ## Simple usage
 To import a translated string, use the following sytax:
 
-    app.translate('lorem ipsum [[foo:bar_baz]] amet.', function(translated) {
-      console.log(translated'); // -> lorem ipsum dolor sit amet.
-    });
+````javascript
+app.translate('lorem ipsum [[foo:bar_baz]] amet.', function(translated) {
+  console.log(translated); // -> lorem ipsum dolor sit amet.
+});
+````
 
 ## Translating to a specific language
 To translate to a specific language, use the following syntax:
 
-    var language = 'de_DE';
-    app.translator.translate('[[foo:knock_knock]]!', language, function(translated) {
-      console.log(translated'); // -> zis is ze germanz!
-    });
+````javascript
+var language = 'de_DE';
+app.translator.translate('[[foo:knock_knock]]', language, function(translated) {
+  console.log(translated); // -> zis is ze germanz!
+});
+````
