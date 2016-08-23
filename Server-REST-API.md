@@ -1,0 +1,1 @@
+The server features a complete REST API which is also writable. All features available through the GUI are also available under `/api/`. The individual methods are described below.
