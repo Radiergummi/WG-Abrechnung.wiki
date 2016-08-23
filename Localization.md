@@ -1,3 +1,15 @@
+# Index
+1.  [Working with translations](#working-with-translations)
+2.  [Usage in templates (serverside)](#usage-in-templates-serverside)
+3.  [Simple usage](#simple-usage)
+4.  [String placeholder replacement](#string-placeholder-replacement)
+5.  [String placeholder replacement using template variables](#string-placeholder-replacement-using-template-variables)
+6.  [Nested translations](#nested-translations)
+7.  [Usage in scripts (clientside)](#usage-in-scripts-clientside)
+8.  [Simple usage](#simple-usage-1)
+9.  [Translating to a specific language](#translating-to-a-specific-language)
+
+# Working with translations
 Flatm8 includes a translation system to support multiple languages. This consists of a default installation language (via `config.json`) and user-specific language (via the database document).
 
 # Usage in templates (serverside)
