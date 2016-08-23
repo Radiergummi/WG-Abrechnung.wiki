@@ -27,7 +27,7 @@ The *events* realm groups all event callbacks to be used in listeners.
 **Example:** Add the `startSearch` event on click to the start search button.  
 
 ````javascript
-app.listeners.startSearch = function(event) {
+app.events.startSearch = function(event) {
   event.target.classList.add('loading');
 
   var term = app.elements.searchTermInput.value;
@@ -96,10 +96,98 @@ app.helpers.createElement = function(elementString) {
 ````
 
 ## `app.startup`: Array
-*startup* consists of callbacks to call once the app has finished loading. This makes adding additional, page-specific scripts pretty simple
+*startup* consists of callbacks to call once the app has finished loading. This makes adding additional, page-specific scripts pretty simple: You can just push a function containing your scripts code to `app.startup`.
 
-## `app.config`
+**Example:** Add the search functionality to the app on startup
 
+````javascript
+app.startup.push(function() {
+  app.listeners.addSearchEvents();
+});
+````
 
-## `app.data`
+## `app.config`: Object
+the *config* object is a read-only property (to prevent lazy developers from using it as a convenient way around clean programming) that holds the app configuration data received from the server. It is fetched asynchronously using socket.io and available for use as soon as the app has finished loading.
 
+## `app.data`: Object [Note: Under consideration]
+*data* was meant to be a simple exchange storage for data that needs a temporary storage location but feels kind of like bad style to me. It is not used currently, so it will maybe be removed in the near future.
+
+# The complete example
+The sections above described a simple functionality addition: A search form that sends a term to the server and renders the results it gets back. Plugging it all together, the example looks like this:
+
+**search-page.js**
+````javascript
+(function() {
+  app.startup.push(function() {
+    /**
+     * register the elements used
+     */
+    app.elements.searchTermInput = document.getElementsByClassName('search-term')[ 0 ];
+    app.elements.startSearchButton = document.getElementsByClassName('start-search')[ 0 ];
+    app.elements.searchResultList = document.getElementsByClassName('search-results')[ 0 ];
+
+    /**
+     * attach the event listeners
+     */
+    app.listeners.addSearchEvents = function() {
+      app.on('click', app.elements.startSearchButton, app.events.startSearch);
+    }
+
+    /**
+     * handle the event
+     */
+    app.events.startSearch = function(event) {
+      event.target.classList.add('loading');
+
+      var term = app.elements.searchTermInput.value;
+
+      app.connectors.getSearchResults(term, function() {
+        event.target.classList.remove('loading');
+      });
+    }
+
+    /**
+     * retrieve search results from the server
+     */
+    app.connectors.getSearchResults = function(term, callback) {
+      app.io.emit('search.getResults', term, function(error, results) {
+        if (error) {
+          console.error(error);
+          return callback();
+        }
+
+        if (! results) {
+          app.elements.searchResultList.appendChild(
+            app.templates.noSearchResults()
+          );
+        }
+
+        for (var result = 0; result < results.length; result++) {
+          app.elements.searchResultList.appendChild(
+            app.templates.searchResult(results[ result ])
+          );
+        }
+
+        return callback();
+      });
+    }
+
+    /**
+     * create a search result template
+     */
+    app.templates.searchResult = function(result) {
+      return app.helpers.createElement(
+        '<a href="' + result.link + '"><article class="search-result">' +
+        '<h2>' + result.title + '</h2>' +
+        '<p>' + result.snippet + '</p>'
+        '</article></a>'
+      );
+    }
+
+    /**
+     * run the listener function
+     */
+    app.listeners.addSearchEvents();
+  });
+})();
+````
