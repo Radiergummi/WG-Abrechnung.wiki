@@ -71,7 +71,7 @@ app.connectors.getSearchResults = function(term, callback) {
 ## `app.templates`
 The *templates* realm groups all methods that return HTMLElements.
 
-**Example:** Fetch search results from the server and append them to the list, if any.  
+**Example:** Create an element link from string.  
 
 ````javascript
 app.templates.searchResult = function(result) {
@@ -85,7 +85,9 @@ app.templates.searchResult = function(result) {
 ````
 
 ## `app.helpers`
+The *helpers* realm groups all helper methods.
 
+**Example:**
 
 ## `app.startup`
 
