@@ -1,3 +1,15 @@
+# Index
+1.  [Using flatm8's `app` object](#using-flatm8s-app-object)
+2.  [`app.elements`: Object](#appelements-object)
+3.  [`app.listeners`: Object](#applisteners-object)
+4.  [`app.events`: Object](#appevents-object)
+5.  [`app.connectors`: Object](#appconnectors-object)
+6.  [`app.templates`: Object](#apptemplates-object)
+7.  [`app.helpers`: Object](#apphelpers-object)
+8.  [`app.startup`: Array](#appstartup-array)
+9.  [`app.data`: Object [Note: Under consideration]](#appdata-object-note-under-consideration)
+10. [The complete example](#the-complete-example)
+
 # Using flatm8's `app` object
 Flatm8 exposes one global variable: `app`. It is structured like so: 
 
