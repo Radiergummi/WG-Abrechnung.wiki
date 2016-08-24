@@ -151,3 +151,29 @@ None.
 
 
 ## Event
+the *event* model represents a global notification, like a user-login or a database modification. These events can be viewed by admin users and allow for unbiased tracking of data changes or attack prevention. Events are not fully implemented yet (08/2016).
+
+### Event model structure
+
+````javascript
+var eventSchema = mongoose.Schema({
+  name:   { type: String, required: true },
+  origin: { type: String, default: 'system' },
+  level:  { type: String, default: 'info' },
+  date:   { type: Date, required: true },
+  data:   Object
+});
+````
+
+### Event model fields
+
+| field name | description                                                            | default value |
+|------------|------------------------------------------------------------------------|:-------------:|
+| `name`     | the event short name (full description in translations)                | /             |
+| `origin`   | the event origin or actuator. will be a user, an IP or just the system | 'system'      |
+| `level`    | the event severity level (debug, info, warning, error, critical)       | 'info'        |
+| `date`     | the date the event happened                                            | /             |
+| `data`     | additional arbitrary data. optional.                                   | /             |
+
+### Event model methods
+None.
