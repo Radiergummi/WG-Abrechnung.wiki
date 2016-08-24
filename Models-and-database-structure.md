@@ -29,22 +29,17 @@ A *user* represents a physical person. It posesses authentication credentials fo
 
 ````javascript
 var userSchema = mongoose.Schema({
-  firstName: String,
-  lastName:  String,
-
-  email:    { type: String, unique: true, required: true },
-  language: { type: String, default: 'de_DE' },
-
-  creationDate: { type: Date, required: true },
-
-  role: { type: String, default: 'normal' },
-
+  firstName:      String,
+  lastName:       String,
+  email:          { type: String, unique: true, required: true },
+  language:       { type: String, default: 'de_DE' },
+  creationDate:   { type: Date, required: true },
+  role:           { type: String, default: 'normal' },
   authentication: {
-    username: { type: String, unique: true, required: true },
-    password: { type: String, required: true }
+    username:     { type: String, unique: true, required: true },
+    password:     { type: String, required: true }
   },
-
-  color: { type: String, default: 'rgba(150,150,150,1.0)'}
+  color:          { type: String, default: 'rgba(150,150,150,1.0)'}
 });
 ````
 
@@ -66,14 +61,93 @@ var userSchema = mongoose.Schema({
 
 | method name      | description                                         | parameters                                    |
 |------------------|-----------------------------------------------------|-----------------------------------------------|
-| `validPassword ` | checks whether a password matches the users hash    | `password`: the plaintext password to compare |
+| `validPassword`  | checks whether a password matches the users hash    | `password`: the plaintext password to compare |
 | `isAdmin `       | checks whether the user has its role set to `admin` | /                                             |
 
 
 ## Invoice
+the *invoice* model represents an invoice or a receipt with a sum. It can be created with a date only (so the sum can be added later in case the user is in a hurry), but will always reference the user it has been created by. Invoices also carry an array of references to tags, if the user entered any. Images, on the other hand, are named as `/images/invoices/{user._id}/{invoice._id}.jpg`, so they are not linked to the database at all.
+
+### Invoice model structure
+
+````javascript
+var invoiceSchema = new mongoose.Schema({
+  user:         { type: ObjectId, ref: 'user', required: true },
+  creationDate: { type: Date, required: true },
+  sum:          {
+    type: Number, get: function (sum) {
+      return sum / 100;
+    }
+  },
+  tags:         [
+    { type: ObjectId, ref: 'tag' }
+  ]
+});
+````
+
+### Invoice model fields
+
+| field name     | description                                                           | default value |
+|----------------|-----------------------------------------------------------------------|:-------------:|
+| `user`         | a reference to the user document who created this invoice             | /             |
+| `creationDate` | the date this invoices has been created                               | /             |
+| `sum`          | the sum of this invoice for calculation. custom getter devides by 100 | /             |
+| `tags`         | an array of references to tag documents for this invoice              | /             |
+
+### Invoice model methods
+
+| method name        | description                                                                  | parameters |
+|--------------------|------------------------------------------------------------------------------|------------|
+| `getHTMLInputDate` | retrieves the creation date in a usable form for HTML5 date input elements   | /          |
+| `getFormattedDate` | retrives a human-readable date representation                                | /          |
+
 
 ## Tag
+The *tag* model represents a content description tag for invoices. Thereby, users can individually categorize their invoices with custom tags without being restricted in predefined or centrally managed categories. Tags are stored with an associated color, so as soon as users enter an already known tag, it will appear in its own, unique color.
+
+### Tag model structure
+
+````javascript
+var tagSchema = mongoose.Schema({
+  name:  { type: String, required: true, unique: true },
+  color: { type: String, required: true }
+});
+````
+
+### Tag model fields
+
+| field name | description                             | default value |
+|------------|-----------------------------------------|:-------------:|
+| `name`     | the tag inscription name                | /             |
+| `color`    | the tag color for easier identification | /             |
+
+### Tag model methods
+None.
+
 
 ## Invitation
+the *invitation* model represents an invitation to register with the current instance of flatm8, sent to an email address. It was necessary to create a database collection for invitations since the token and its associated date have to be stored somewhere persistently.
+
+### Invitation model structure
+
+````javascript
+var invitationSchema = mongoose.Schema({
+  token:   { type: String, required: true },
+  expires: { type: Date, required: true },
+  sentTo:  { type: String, required: true }
+});
+````
+
+### Invitation model fields
+
+| field name | description                                     | default value |
+|------------|-------------------------------------------------|:-------------:|
+| `token`    | the unique token used to identify an invitation | /             |
+| `expires`  | the date the invitation expires (now + 3 days)  | /             |
+| `sentTo`   | the email address the invitation was issued to  | /             |
+
+### Invitation model methods
+None.
+
 
 ## Event
