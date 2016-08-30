@@ -8,10 +8,11 @@
 7.  [`app.helpers`: Object](#apphelpers-object)
 8.  [`app.startup`: Array](#appstartup-array)
 9.  [`app.data`: Object [Note: Under consideration]](#appdata-object-note-under-consideration)
-10. [The complete example](#the-complete-example)
+10. [Page script wrapper](#page-script-wrapper)
+11. [The complete example](#the-complete-example)
 
 # Using flatm8's `app` object
-Flatm8 exposes one global variable: `app`. It is structured like so: 
+Flatm8 groups all functionality below a single variable: `app`. In debug mode, it is attached to the `window` object. It is structured like so: 
 
 ## `app.elements`: Object
 The *elements* realm groups all identified elements on the page for easier access in events and methods. 
@@ -124,12 +125,31 @@ the *config* object is a read-only property (to prevent lazy developers from usi
 ## `app.data`: Object [Note: Under consideration]
 *data* was meant to be a simple exchange storage for data that needs a temporary storage location but feels kind of like bad style to me. It is not used currently, so it will maybe be removed in the near future.
 
+# Page script wrapper
+All pages have their own, dedicated script. That will change if the application is transform into a single state app with async content fetching, but currently, every page is a single GET request.  
+The script needs to be structured like so:  
+
+````javascript
+var app = require('./app'); // load the framework dependency
+require('./main')(app);     // register the shared functionality
+
+// wrap the whole code in an IIFE and inject the app
+(function(app) {
+
+  // code goes here
+})(app);
+````
+
 # The complete example
 The sections above described a simple functionality addition: A search form that sends a term to the server and renders the results it gets back. Plugging it all together, the example looks like this:
 
 **search-page.js**
+
 ````javascript
-(function() {
+var app = require('./app');
+require('./main')(app);
+
+(function(app) {
   app.startup.push(function() {
     /**
      * register the elements used
@@ -201,5 +221,5 @@ The sections above described a simple functionality addition: A search form that
      */
     app.listeners.addSearchEvents();
   });
-})();
+})(app);
 ````
